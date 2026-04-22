@@ -1,0 +1,25 @@
+data:
+  connectorSubtype: api
+  connectorType: source
+  dockerRepository: ouihelp/airbyte-source-ximi-graphql
+  dockerImageTag: 0.1.0
+  githubIssueLabel: source-ximi-graphql
+  license: ELv2
+  name: Ximi GraphQL
+  registryOverrides:
+    cloud:
+      enabled: false
+    oss:
+      enabled: true
+  releaseStage: alpha
+  documentationUrl: https://docs.airbyte.com/integrations/sources/ximi-graphql
+  ab_internal:
+    sl: 100
+    ql: 100
+  supportLevel: community
+  tags:
+    - language:python
+    - cdk:python
+  connectorBuildOptions:
+    baseImage: docker.io/airbyte/python-connector-base:4.1.0@sha256:1d1aa21d34e851df4e8a87b391c27724c06e2597608e7161f4d167be853bd7b6
+metadataSpecVersion: "1.0"

@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "entityId": {
+      "description": "Ximi intervention id (primary key).",
+      "type": ["integer", "string"]
+    },
+    "mTime": {
+      "description": "Last modification time (ISO 8601, used as cursor).",
+      "type": "string",
+      "format": "date-time"
+    },
+    "paidTravelTime": {
+      "description": "Paid travel time in milliseconds.",
+      "type": ["integer", "null"]
+    },
+    "paidInactivityTime": {
+      "description": "Paid inactivity time in milliseconds.",
+      "type": ["integer", "null"]
+    },
+    "paidTravelDistance": {
+      "description": "Paid travel distance in kilometers.",
+      "type": ["number", "null"]
+    }
+  }
+}
