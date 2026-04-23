@@ -64,3 +64,15 @@ it with `IncrementalMixin` as `Intervacations` does, providing:
 
 Register the new stream in `SourceXimiGraphql.streams` and add its JSON schema
 under `source_ximi_graphql/schemas/`.
+
+## Deploy on Dockerhub 
+
+We use account `ludivineouihelp`, but this can be replaced by whatever account.
+Get latest tag on https://hub.docker.com/r/ludivineouihelp/source-ximi-graphql/tags.
+Replace new-tag by your version number.
+```shell
+docker build --platform linux/amd64 . -t airbyte/source-ximi-graphql:new-tag
+docker tag airbyte/source-ximi-graphql:new-tag ludivineouihelp/source-ximi-graphql:new-tag
+docker login # if not already logged
+docker push ludivineouihelp/source-ximi-graphql:new-tag
+```
