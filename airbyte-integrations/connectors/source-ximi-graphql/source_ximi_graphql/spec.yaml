@@ -1,0 +1,54 @@
+documentationUrl: https://docs.airbyte.com/integrations/sources/ximi-graphql
+connectionSpecification:
+  $schema: http://json-schema.org/draft-07/schema#
+  title: Ximi GraphQL Spec
+  type: object
+  required:
+    - api_url
+    - user_id
+    - rsa_private_key
+  additionalProperties: true
+  properties:
+    api_url:
+      type: string
+      title: API URL
+      description: Base URL of the Ximi API (e.g. `https://api.ximi.example`). The `/api/graphql` endpoint is appended automatically.
+      examples:
+        - https://api.ximi.example
+      order: 0
+    user_id:
+      type: string
+      title: User ID
+      description: User identifier used as the `sub` claim of the JWT.
+      airbyte_secret: true
+      order: 1
+    rsa_private_key:
+      type: string
+      title: RSA Private Key
+      description: RSA private key (PEM) used to sign the short-lived RS512 JWT.
+      airbyte_secret: true
+      multiline: true
+      order: 2
+    partition_id:
+      type: integer
+      title: Partition ID
+      description: Ximi partition id passed in the JWT `partition` claim (2 = prestataire, 4 = demo prestataire).
+      default: 2
+      order: 3
+    start_date:
+      type: string
+      title: Start date
+      description: Optional initial cursor for the incremental sync. ISO 8601 UTC (e.g. `2024-01-01T00:00:00Z`). If omitted, the sync starts from the beginning.
+      format: date-time
+      pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+      examples:
+        - "2024-01-01T00:00:00Z"
+      order: 4
+    page_size:
+      type: integer
+      title: Page size
+      description: Number of items to fetch per GraphQL page.
+      default: 200
+      minimum: 1
+      maximum: 500
+      order: 5

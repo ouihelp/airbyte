@@ -1,0 +1,6 @@
+{
+  "api_url": "https://invalid.example",
+  "user_id": "0",
+  "rsa_private_key": "-----BEGIN RSA PRIVATE KEY-----\ninvalid\n-----END RSA PRIVATE KEY-----",
+  "partition_id": 2
+}

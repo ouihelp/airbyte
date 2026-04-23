@@ -1,0 +1,8 @@
+{
+  "api_url": "https://api.ximi.example",
+  "user_id": "REPLACE_ME",
+  "rsa_private_key": "-----BEGIN RSA PRIVATE KEY-----\nREPLACE_ME\n-----END RSA PRIVATE KEY-----",
+  "partition_id": 2,
+  "start_date": "2024-01-01T00:00:00Z",
+  "page_size": 200
+}
