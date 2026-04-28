@@ -12,6 +12,11 @@
       "type": "string",
       "format": "date-time"
     },
+    "start": {
+      "description": "Intervention start datetime (ISO 8601). Used by the optional `start_date` config filter.",
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
     "paidTravelTime": {
       "description": "Paid travel time in milliseconds.",
       "type": ["integer", "null"]

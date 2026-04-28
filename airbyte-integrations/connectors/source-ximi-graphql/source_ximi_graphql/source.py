@@ -44,6 +44,7 @@ class SourceXimiGraphql(AbstractSource):
                 api_url=config["api_url"],
                 authenticator=authenticator,
                 start_date=config.get("start_date"),
+                start_lookahead_months=int(config.get("start_lookahead_months", 3)),
                 page_size=int(config.get("page_size", 200)),
             ),
         ]
